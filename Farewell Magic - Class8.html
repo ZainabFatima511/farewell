@@ -1,0 +1,769 @@
+<html>
+
+<head>
+    <title>
+        Farewell Magic – Class 8 ✨
+    </title>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <style>
+        .floating-background {
+            position: fixed;
+            /* Page ke background me rahe */
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            /* user clicks pe interfere na kare */
+            overflow: hidden;
+            z-index: -1;
+            /* content ke peeche rahe */
+        }
+
+        .floating-background span {
+            position: absolute;
+            display: block;
+            width: 10px;
+            /* particle size */
+            height: 10px;
+            background: #ff66b3;
+            /* particle color */
+            border-radius: 50%;
+            /* round shape */
+            opacity: 0.8;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0px);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        @keyframes colorShift {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+
+            50% {
+                filter: hue-rotate(180deg);
+            }
+
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(to bottom right,
+                    #99ccff,
+                    #b8ccff,
+                    #ccccff,
+                    #e0ccff,
+                    #f0ccff,
+                    #ffccff);
+
+            background-attachment: fixed;
+        }
+
+        marquee {
+            font-weight: bold;
+            font-size: 18px;
+            color: #fff;
+            text-shadow: 0 0 10px #ffccff;
+        }
+
+        p {
+            background-color: #B0C4DE;
+        }
+
+        .hidden-message-container {
+            position: relative;
+            /* remove absolute */
+            margin: 50px auto 20px auto;
+            /* centers horizontally and gives space above footer */
+            width: 400px;
+            /* adjust as needed */
+            padding: 25px;
+            text-align: center;
+            background: rgba(139, 69, 19, 0.2);
+            /* transparent white */
+            border-radius: 20px;
+            box-shadow: 0 10px 25px pink;
+        }
+
+        p,
+        h1,
+        h2,
+        footer,
+        .hidden-message-container,
+        button,
+        box {
+            text-align: center;
+            align-items: center;
+            color: #2F4F4F;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: spark 1s forwards;
+        }
+
+        @keyframes spark {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            background: #60a5fa;
+            border-radius: 50%;
+            animation: rise 10s infinite;
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-120vh);
+            }
+        }
+
+        .secret-box {
+            text-align: center;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(139, 69, 19, 0.2);
+            /* transparent brown */
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+            position: sticky;
+            /* sticky effect */
+            top: 20px;
+            /* screen ke top se 20px gap */
+            z-index: 2;
+
+            max-height: 300px;
+            /* sidebar me zyada space na le */
+            overflow-y: auto;
+            /* agar content zyada ho to scroll */
+        }
+
+        .secret-box input {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            width: 70%;
+            margin-bottom: 10px;
+        }
+
+        .secret-box button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 110px;
+            background: #6a5acd;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .secret-box button:hover {
+            opacity: 0.85;
+        }
+
+        #secretText {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #444;
+            white-space: pre-line;
+        }
+
+        .hidden-message-container button {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: #333;
+            border: 1px solid black;
+            padding: 12px 32px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 154, 158, 0.6);
+            transition: 0.3s;
+        }
+
+        button:hover {
+            box-shadow: 0 0 20px rgba(255, 154, 158, 1);
+            letter-spacing: 1px;
+        }
+
+        footer {
+            background-color: brown;
+            grid-area: footer;
+        }
+
+        footer,
+        p,
+        head,
+        h1,
+        h2 {
+            border: 1px solid black;
+            border-radius: 10px;
+            margin: 5px;
+            padding: 5px;
+        }
+
+        header {
+            grid-area: header;
+        }
+
+        .teachers {
+            grid-area: .teachers;
+        }
+
+        .secret-box {
+            background-color: brown;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        .secret-box {
+            background: linear-gradient(to bottom,
+                    #ccccff,
+                    #e6ccff,
+                    #ffccff);
+        }
+
+        .intro,
+        .teachers,
+        footer {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        p {
+            color: #2f2f4f;
+            background: rgba(255, 255, 255, 0.6);
+
+            padding: 15px;
+            border-radius: 15px;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: 0.3s;
+        }
+
+        /* hover effect */
+        p:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h2 {
+            border-left: 6px solid #b8ccff;
+        }
+
+        p {
+            border-left: 4px solid #e6ccff;
+        }
+
+        .intro {
+            background: linear-gradient(135deg, #99ccff, #ccccff, #ffccff);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(204, 204, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        .intro h1 {
+            font-size: 32px;
+            color: #4b3f72;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .intro p {
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #4b3f72, #6a5acd);
+            color: white;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 -5px 20px rgba(106, 90, 205, 0.5);
+        }
+
+        footer em {
+            font-size: 16px;
+        }
+
+        footer address {
+            margin-top: 10px;
+            font-style: normal;
+            opacity: 0.9;
+        }
+
+        .hidden-message-container {
+            margin: 40px auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+
+            background-color: #e6ccff;
+            /* soft lavender */
+            border: 2px solid #ccccff;
+            /* light purple border */
+            border-radius: 15px;
+
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+
+            text-align: center;
+        }
+
+        /* button inside */
+        .hidden-message-container button {
+            background-color: #ffccff;
+            /* soft pink */
+            color: #333;
+            border: 1px solid #ccccff;
+            border-radius: 25px;
+            padding: 10px 20px;
+        }
+
+        /* message */
+        #secretMessage {
+            background-color: #f5ccff .secret-box {
+                text-align: center;
+                margin-top: 30px;
+                padding: 18px;
+
+                background: linear-gradient(135deg, #ffccff, #e6ccff, #ccccff) !important;
+
+                border-radius: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.7);
+
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+                position: sticky;
+                top: 15px;
+                z-index: 5;
+            }
+
+            .secret-box {
+                text-align: center;
+                margin-top: 30px;
+                padding: 18px;
+
+                background: linear-gradient(135deg, #ffccff, #e6ccff, #ccccff) !important;
+
+                border-radius: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.7);
+
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+                position: sticky;
+                top: 15px;
+                z-index: 5;
+            }
+
+            /* inside text ka white background remove */
+            .secret-box p,
+            .secret-box h2 {
+                background: transparent !important;
+            }
+
+            /* agar bootstrap container use ho raha hai */
+            .sidebar,
+            .sidebar div {
+                background: transparent !important;
+            }
+    </style>
+    <script>
+        function unlockMessage() {
+
+            let name = document.getElementById("teacherName").value.toLowerCase();
+            let message = "";
+
+            if (name.includes("mehvish")) {
+                message =
+                    "Teacher Mehvish 🌍\n\n" +
+                    "For three wonderful years, you guided us with patience and care.\n" +
+                    "You didn’t just teach geography — you helped us understand the world and our place in it.\n" +
+                    "Your kindness, your calm voice, and your support will always stay in my heart. 🌸";
+            }
+
+            else if (name.includes("shazia")) {
+                message =
+                    "Our Math Teacher 📐\n\n" +
+                    "You turned the most difficult numbers into lessons we could understand.\n" +
+                    "More than formulas, you taught us confidence and never giving up. ✨";
+            }
+
+            else if (name.includes("kainat")) {
+                message =
+                    "Our Science Teacher 🔬\n\n" +
+                    "You made curiosity grow inside us.\n" +
+                    "Because of you, learning felt like discovery, not just studying. 🌟";
+            }
+
+            else if (name.includes("nazia")) {
+                message =
+                    "Our English Teacher ✒️\n\n" +
+                    "You taught us how words can inspire, comfort, and guide.\n" +
+                    "Your lessons will echo in our hearts forever. 💫";
+            }
+
+            else if (name.includes("kiran")) {
+                message =
+                    "Our Islamiyat Teacher 🌙\n\n" +
+                    "You didn’t just teach lessons, you taught values.\n" +
+                    "Your guidance will always light our path. 🤍";
+            }
+            else if (name.includes("tahir")) {
+                message =
+                    "Principal Sir Tahir 🎓\n\n" +
+                    "Your guidance and leadership made our school a place of learning and respect.\n" +
+                    "You inspired us to work hard and believe in ourselves.\n" +
+                    "Thank you for being the strong foundation behind our journey. 🌟";
+            }
+
+            else if (name.includes("iqra")) {
+                message =
+                    "Ma'am  Iqra 🌸\n\n" +
+                    "Your support and care made everything feel easier for us.\n" +
+                    "You were always there to guide and understand.\n" +
+                    "Your kindness and encouragement will always stay in our hearts. 💫";
+            }
+
+            else if (name.includes("shumaila")) {
+                message =
+                    "Our Urdu Teacher 📖\n\n" +
+                    "You taught us how beautiful words can be.\n" +
+                    "Because of you, we learned to express our thoughts with confidence.\n" +
+                    "Your lessons and your guidance will always stay with us. 🌸";
+            }
+
+            else {
+                message =
+                    "This teacher is also part of beautiful memories. 🌸\n" +
+                    "Thank you for being a guiding light in our journey.";
+            }
+
+            document.getElementById("secretText").innerText = message;
+
+        }
+
+    </script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js">
+
+    </script>
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000, // animation speed (1 second)
+            once: true      // animation occurs only once when scrolling
+        });
+    </script>
+    <script>
+        function showMessage() {
+            const msg = document.getElementById("secretMessage");
+
+            if (msg.style.display === "none") {
+                msg.style.display = "block"; // show message
+            } else {
+                msg.style.display = "none";  // hide again if clicked
+            }
+        }
+    </script>
+    <div class="floating-background"></div>
+    <script>
+        const container = document.querySelector('.floating-background');
+        const particleCount = 80; // number of floating stars
+
+        for (let i = 0; i < particleCount; i++) {
+            const span = document.createElement('span');
+            span.style.left = Math.random() * 100 + 'vw'; // random horizontal start
+            span.style.width = span.style.height = (5 + Math.random() * 10) + 'px'; // random size
+            span.style.animationDuration = (5 + Math.random() * 10) + 's'; // random speed
+            span.style.background = ['#99ccff', '#a8ccff', '#adccff', '#f0ccff', '#ffccff', '#ff9a9e', '#fad0c4'][Math.floor(Math.random() * 4)]; // random color
+            container.appendChild(span);
+        }
+    </script>
+    <script>
+        document.addEventListener("click", function (e) {
+            const sparkle = document.createElement("div");
+            sparkle.className = "sparkle";
+            sparkle.style.left = e.pageX + "px";
+            sparkle.style.top = e.pageY + "px";
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => sparkle.remove(), 1000);
+        });
+    </script>
+</head>
+
+<body>
+    <div class="grid-container">
+        <marquee>
+            A tiny gift with HUGE love for our amazing teachers! — Zainab Fatima
+        </marquee>
+        <br>
+        <header>
+            <div class="intro" data-aos="fade-up">
+                <h1>
+                    A Sparkling Tribute to Our Amazing Teachers!
+                </h1>
+                <p>
+                    This little web page is my heartfelt gift to all the wonderful teachers who made my entire school
+                    journey so far beautiful and meaningful.
+                    I’m Zainab Fatima, and this page is my small way of saying thank you for every lesson,
+                    every kind word, and every moment of guidance. You didn’t just teach me subjects — you helped me
+                    grow,
+                    believe in myself, and move forward with confidence.
+                    This web page may not be perfect, and there might be small mistakes, but it is made with sincere
+                    love,
+                    respect, and gratitude. Every word here comes straight from my heart.
+                    From the classrooms filled with learning to the memories filled with smiles, each of you has played
+                    an
+                    important role in shaping my school journey.
+                    This is not just a web page — it is a small thank-you and a memory that I will always carry with me.
+                </p>
+            </div>
+            <header>
+                <br>
+                <div class="secret-box">
+                    <h2>🔒 Secret Memory Unlock</h2>
+                    <p>Type teacher's name to reveal a special message 💫</p>
+
+                    <input type="text" id="teacherName" placeholder="Enter teacher name...">
+                    <button onclick="unlockMessage()">Unlock</button>
+
+                    <p id="secretText"></p>
+                </div>
+                <br>
+                <div class="teachers" data-aos="zoom-in">
+                    <h2>
+                        Captain of Our Campus – Sir Tahir
+                    </h2>
+                    <p>
+                        Dear Sir Tahir,
+                        You are the captain of our school ship 🚢, steering us with wisdom, patience, and kindness.
+                        Even as we sail into Class 9, your guidance will always inspire us.
+                        Thank you for making Campus 12 NGSS a place full of joy and learning!
+                    </p>
+                    <h2>
+                        The Magical Glue – Ma'am Iqra
+                    </h2>
+                    <p>
+                        Dear Ma’am Iqra,
+                        You are the sparkle that holds everything together! 🪄
+                        Your calm advice, cheerful words, and endless support made every day brighter.
+                        Thank you for always helping us shine!
+                    </p>
+                    <h2>
+                        Our Math Wizard – Teacher Shazia
+                    </h2>
+                    <p>
+                        Dear Teacher Shazia,
+                        You are our Math Wizard!
+                        For four amazing years, you turned numbers, fractions, and equations into magical adventures.
+                        Every lesson felt like casting spells with your chalk wand!
+                        Thank you for your patience, guidance, and making Math enchanting.
+                    </p>
+                    <h2>
+                        The Science Explorer – Teacher Kainat
+                    </h2>
+                    <p>
+                        Dear Teacher Kainat,
+                        You are our Science Explorer!
+                        Even in just one year, your experiments and curious questions made Science feel like a treasure
+                        hunt.
+                        Thank you for sparking curiosity and making every class an adventure!
+                    </p>
+                    <h2>
+                        Our Urdu Poet – Teacher Shumaila
+                    </h2>
+                    <p>
+                        Dear Teacher Shumaila,
+                        You are our Urdu Poet!
+                        For three years, your poems, stories, and warm encouragement made the language come alive.
+                        Thank you for filling our hearts with the magic of words!
+                    </p>
+                    <h2>
+                        English Explorer – Teacher Nazia
+                    </h2>
+                    <p>
+                        Dear Teacher Nazia,
+                        You are our English Explorer!
+                        From stories to poems and grammar, every lesson was a thrilling adventure.
+                        Thank you for helping us fall in love with words and express ourselves beautifully.
+                    </p>
+                    <h2>
+                        Faith Guide – Teacher Kiran
+                    </h2>
+                    <p>
+                        Dear Teacher Kiran,
+                        You are our Faith Guide%!
+                        In just one year, you taught us honesty, kindness, and respect — lessons we’ll carry forever.
+                        Thank you for your care and guidance!
+                    </p>
+                    <h2>
+                        Geography Navigator – Teacher Mehwish
+                    </h2>
+                    <p>
+                        Dear Teacher Mehwish,
+                        You are our Geography Navigator!
+                        For three years, you transformed maps, countries, and landscapes into exciting journeys.
+                        Thank you for helping us explore the world without leaving the classroom!
+                    </p>
+                    <br>
+
+                    <div class="farewell-section">
+                        <h2>🌸 A Heartfelt Goodbye 🌸</h2>
+                        <p>Some emotional poem or lines about teachers…</p>
+
+                        <!-- Paste the hidden message here -->
+                        <div class="hidden-message-container">
+                            <button id="2" onclick="showMessage()">💖 Click for a Special Message!</button>
+                            <br>
+                            <br>
+                            <p id="secretMessage" style="display:none;">
+                                Some teachers teach for a year,<br>
+                                Some teachers teach for a season,<br>
+                                Some teachers teach for a lifetime…<br><br>
+                                But you —<br>
+                                You didn’t just teach lessons from books,<br>
+                                You taught patience, courage, and dreams.<br>
+                                You made classrooms feel like magic,<br>
+                                And turned ordinary days into memories I’ll treasure forever. 💫<br><br>
+                                No matter how many years pass,<br>
+                                Your words, your guidance, and your smiles<br>
+                                Will always stay with me,<br>
+                                In every step I take and every dream I chase. 🌸<br><br>
+                                Thank you for being the ones I will never forget.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    AOS.init({
+                        duration: 1000, // animation speed (1 second)
+                        once: true      // animation occurs only once when scrolling
+                    });
+                </script>
+                <script>
+                    function showMessage() {
+                        const msg = document.getElementById("secretMessage");
+
+                        if (msg.style.display === "none") {
+                            msg.style.display = "block"; // show message
+                        } else {
+                            msg.style.display = "none";  // hide again if clicked
+                        }
+                    }
+                </script>
+                <div class="floating-background"></div>
+                <script>
+                    const container = document.querySelector('.floating-background');
+                    const particleCount = 30; // number of floating stars
+
+                    for (let i = 0; i < particleCount; i++) {
+                        const span = document.createElement('span');
+                        span.style.left = Math.random() * 100 + 'vw'; // random horizontal start
+                        span.style.width = span.style.height = (5 + Math.random() * 10) + 'px'; // random size
+                        span.style.animationDuration = (5 + Math.random() * 10) + 's'; // random speed
+                        span.style.background = ['#', '#ffd700', 'ffe4e1', '#ffb6c1'][Math.floor(Math.random() * 4)]; // random color
+                        container.appendChild(span);
+                    }
+                </script>
+                <script>
+                    document.addEventListener("click", function (e) {
+                        const sparkle = document.createElement("div");
+                        sparkle.className = "sparkle";
+                        sparkle.style.left = e.pageX + "px";
+                        sparkle.style.top = e.pageY + "px";
+                        document.body.appendChild(sparkle);
+
+                        setTimeout(() => sparkle.remove(), 1000);
+                    });
+                </script>
+                <br>
+                <p id="quote"></p>
+
+                <script>
+                    const quotes = [
+                        "Teachers change lives 🌸",
+                        "Your guidance means everything ✨",
+                        "You inspired us every day 💫",
+                        "We will never forget you 🤍"
+                    ];
+
+                    let i = 0;
+                    setInterval(() => {
+                        document.getElementById("quote").innerText = quotes[i];
+                        i = (i + 1) % quotes.length;
+                    }, 3000);
+                </script>
+                <footer>
+
+                    <em>
+                        To our incredible teachers —
+                        Thank you for your patience, guidance, and endless care. From Maths to Geography, Science to
+                        Urdu and English, and lessons of faith too — you’ve shaped our hearts and minds in ways we’ll
+                        never forget.
+                        This page may be small, but it’s made with all my love and gratitude.
+                        Class 8 was magical because of YOU!
+                    </em>
+                    <address>
+                        Made with love, respect, and endless gratitude by Zainab Fatima 🌸 — Memories of Class 8 will
+                        sparkle forever!
+                    </address>
+                    <p>
+                        @ All memories preserved by Zainab Fatima.
+                    </p>
+                </footer>
+    </div>
+</body>
+
+</html>
